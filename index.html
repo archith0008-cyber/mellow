@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mellow</title>
+  <link id="app-favicon" rel="icon" type="image/png" href="logo-white.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#07080c" />
+  <link rel="preconnect" href="https://rsms.me" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="polish.css" />
+  <link rel="stylesheet" href="landing.css" />
+  <link rel="stylesheet" href="stageshow.css" />
+  <link rel="stylesheet" href="tour.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin />
+  <script>
+    /* Pick a model tier and start downloading it before three.js is ready. */
+    (function () {
+      var m = navigator.deviceMemory || 4, c = navigator.hardwareConcurrency || 4;
+      var small = Math.min(screen.width, screen.height) < 700;
+      var coarse = matchMedia('(pointer: coarse)').matches;
+      var low = m <= 4 || c <= 4 || (small && coarse);
+      var sd = navigator.connection && navigator.connection.saveData;
+      window.__fdTier = (low || sd) ? 'low' : 'high';
+      var url = '' + (window.__fdTier === 'low' ? 'alarm_clock_lite.glb' : 'alarm_clock.glb');
+      window.__fdModel = fetch(url).then(function (r) { return r.arrayBuffer(); }).catch(function () { return null; });
+    })();
+  </script>
+</head>
+<body>
+  <main class="lp" id="public-welcome" aria-label="Mellow">
+    <canvas class="lp-canvas" id="three-bg-canvas" aria-hidden="true"></canvas>
+    <div class="lp-glow" aria-hidden="true"></div>
+    <div class="lp-orbit" aria-hidden="true"><svg viewBox="-100 -100 200 200"><g class="a"><circle r="96"/><circle r="90" class="dots"/></g><g class="b"><circle r="76" class="dash"/></g><g class="a"><circle r="58"/></g></svg></div>
+    <div class="lp-grain" aria-hidden="true"></div>
+    <div class="lp-progress" id="lp-progress" aria-hidden="true"><i></i></div>
+    <div class="lp-load" id="lp-load" aria-hidden="true"><i></i></div>
+
+    <header class="lp-top">
+      <a class="lp-logo" href="#lp-0" aria-label="Mellow"><img src="logo-white.png" alt="" width="30" height="30" /></a>
+      <div class="lp-top-actions">
+        <button class="lp-link" type="button" data-welcome-action="login">Log in</button>
+        <button class="lp-pill" type="button" data-welcome-action="signup">Get started</button>
+      </div>
+    </header>
+
+    <nav class="lp-rail" id="lp-rail" aria-label="Sections">
+      <a href="#lp-0" data-i="0"><b>01</b><span>Intro</span></a>
+      <a href="#lp-1" data-i="1"><b>02</b><span>Timer</span></a>
+      <a href="#lp-2" data-i="2"><b>03</b><span>Tasks</span></a>
+      <a href="#lp-3" data-i="3"><b>04</b><span>Schedule</span></a>
+      <a href="#lp-4" data-i="4"><b>05</b><span>Together</span></a>
+      <a href="#lp-5" data-i="5"><b>06</b><span>Enter</span></a>
+    </nav>
+
+    <section class="lp-ch lp-ch--l lp-ch--hero is-in" id="lp-0" data-ch="0">
+      <div class="lp-copy">
+        <h1 class="lp-h"><span>Do the</span> <span>work.</span></h1>
+        <p class="lp-sub">Timer, tasks and schedule in one quiet dock.</p>
+        <div class="lp-cta">
+          <button class="lp-pill lp-pill--lg" type="button" data-welcome-action="signup">Get started</button>
+          <button class="lp-ghost" type="button" data-welcome-action="guest">Try as guest</button>
+        </div>
+      </div>
+      <a class="lp-scroll" href="#lp-1" aria-label="Scroll"><i></i></a>
+    </section>
+
+    <section class="lp-ch lp-ch--r" id="lp-1" data-ch="1">
+      <div class="lp-copy">
+        <span class="lp-tag">Timer</span>
+        <h2 class="lp-h"><span>Start it.</span> <span>Stay in it.</span></h2>
+      </div>
+      <div class="ss-stage" data-stage="timer" aria-hidden="true">
+        <div class="ss-window">
+          <div class="ss-chrome">
+            <div class="ss-dots"><i></i><i></i><i></i></div>
+            <div class="ss-chrome-title">Mellow — Timer</div>
+            <span class="ss-pill" data-ss="timer-pill"><i class="ss-pill-dot"></i>Ready</span>
+          </div>
+          <div class="ss-body">
+            <div class="ss-timer-card">
+              <div class="ss-ring-wrap">
+                <svg viewBox="0 0 84 84">
+                  <circle class="ss-ring-track" cx="42" cy="42" r="34"></circle>
+                  <circle class="ss-ring-prog" data-ss="timer-ring" cx="42" cy="42" r="34" style="--ring-off:205"></circle>
+                </svg>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div class="ss-timer-digits" data-ss="timer-digits">25:00</div>
+                <div class="ss-timer-sub">Deep work · 1 of 4</div>
+                <div class="ss-mode-row" style="margin-top:10px;">
+                  <button type="button" class="ss-btn is-primary" data-target="timer-start">Start 25:00</button>
+                  <span class="ss-seg is-on">Focus</span>
+                  <span class="ss-seg">Break</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:grid;gap:8px;margin-top:4px;opacity:.55;">
+              <span class="ss-bar" style="width:62%;"></span>
+              <span class="ss-bar sm" style="width:44%;"></span>
+            </div>
+            <div class="ss-fade-foot"></div>
+          </div>
+        </div>
+        <div class="ss-cursor" data-cursor>
+          <span class="ss-cursor-ring"></span>
+          <svg viewBox="0 0 24 24" fill="#f4f1ea" stroke="#07080c" stroke-width="1.6"><path d="M5 3l14 9-6.2 1.8L9.6 20z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-ch lp-ch--l" id="lp-2" data-ch="2">
+      <div class="lp-copy">
+        <span class="lp-tag">Tasks</span>
+        <h2 class="lp-h"><span>Plan the day.</span> <span>Clear the list.</span></h2>
+      </div>
+      <div class="ss-stage" data-stage="tasks" aria-hidden="true">
+        <div class="ss-window">
+          <div class="ss-chrome">
+            <div class="ss-dots"><i></i><i></i><i></i></div>
+            <div class="ss-chrome-title">Today's tasks</div>
+            <span class="ss-pill is-live" data-ss="tasks-count">2 active</span>
+          </div>
+          <div class="ss-body">
+            <div class="ss-head-row">
+              <span class="ss-title">Daily reset at 00:00</span>
+              <span class="ss-badge">Daily</span>
+            </div>
+            <div class="ss-task-list">
+              <div class="ss-task-row" data-target="task-1">
+                <span class="ss-chk" data-target="task-1-chk"><svg viewBox="0 0 14 14"><path d="M2.5 7.5L5.5 10.5L11.5 3.5"/></svg></span>
+                <span class="ss-task-label">Review sprint priorities</span>
+                <span class="ss-badge">Daily</span>
+              </div>
+              <div class="ss-task-row" data-target="task-2">
+                <span class="ss-chk" data-target="task-2-chk"><svg viewBox="0 0 14 14"><path d="M2.5 7.5L5.5 10.5L11.5 3.5"/></svg></span>
+                <span class="ss-task-label">Ship landing motion</span>
+                <span class="ss-pill">Work</span>
+              </div>
+              <div class="ss-task-row is-done">
+                <span class="ss-chk"><svg viewBox="0 0 14 14"><path d="M2.5 7.5L5.5 10.5L11.5 3.5"/></svg></span>
+                <span class="ss-task-label" style="opacity:.7;">Morning inbox zero</span>
+                <span class="ss-badge">Daily</span>
+              </div>
+              <div class="ss-task-row" style="opacity:.32;">
+                <span class="ss-chk"></span>
+                <span class="ss-bar" style="width:58%;"></span>
+              </div>
+            </div>
+            <div class="ss-fade-foot"></div>
+          </div>
+        </div>
+        <div class="ss-cursor" data-cursor>
+          <span class="ss-cursor-ring"></span>
+          <svg viewBox="0 0 24 24" fill="#f4f1ea" stroke="#07080c" stroke-width="1.6"><path d="M5 3l14 9-6.2 1.8L9.6 20z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-ch lp-ch--r" id="lp-3" data-ch="3">
+      <div class="lp-copy">
+        <span class="lp-tag">Schedule</span>
+        <h2 class="lp-h"><span>Every hour</span> <span>has a place.</span></h2>
+      </div>
+      <div class="ss-stage" data-stage="schedule" aria-hidden="true">
+        <div class="ss-window">
+          <div class="ss-chrome">
+            <div class="ss-dots"><i></i><i></i><i></i></div>
+            <div class="ss-chrome-title">Upcoming schedule</div>
+            <button type="button" class="ss-btn" data-target="sched-add" style="height:24px;padding:0 9px;font-size:10.5px;">+ Event</button>
+          </div>
+          <div class="ss-body">
+            <div class="ss-sched-list">
+              <div class="ss-day-tag">Today</div>
+              <div class="ss-ev-row">
+                <span class="ss-ev-bar" style="--ev-c:#00ddff;"></span>
+                <span class="ss-ev-name">Architecture sync</span>
+                <span class="ss-ev-time">10:00 – 11:00</span>
+              </div>
+              <div class="ss-day-tag">Tomorrow</div>
+              <div class="ss-ev-row">
+                <span class="ss-ev-bar" style="--ev-c:#5ef2b4;"></span>
+                <span class="ss-ev-name">Deep work block</span>
+                <span class="ss-ev-time">09:00 – 11:30</span>
+              </div>
+              <div class="ss-ev-row is-hidden" data-ss="sched-new-ev">
+                <span class="ss-ev-bar" style="--ev-c:#b79cff;"></span>
+                <span class="ss-ev-name">Design critique</span>
+                <span class="ss-ev-time">14:00 – 15:00</span>
+              </div>
+              <div class="ss-ev-row" style="opacity:.35;">
+                <span class="ss-ev-bar" style="--ev-c:#ffb347;"></span>
+                <span class="ss-bar" style="width:46%;"></span>
+              </div>
+            </div>
+            <div class="ss-popover" data-ss="sched-pop">
+              <span style="font-size:10.5px;font-weight:600;color:rgba(244,241,234,.7);">New event · Tomorrow</span>
+              <div class="ss-input-mock"><span data-target="sched-input"></span><i class="ss-caret"></i></div>
+              <div style="display:flex;justify-content:flex-end;">
+                <button type="button" class="ss-btn is-primary" data-target="sched-save" style="height:24px;padding:0 10px;font-size:10.5px;">Add event</button>
+              </div>
+            </div>
+            <div class="ss-fade-foot"></div>
+          </div>
+        </div>
+        <div class="ss-cursor" data-cursor>
+          <span class="ss-cursor-ring"></span>
+          <svg viewBox="0 0 24 24" fill="#f4f1ea" stroke="#07080c" stroke-width="1.6"><path d="M5 3l14 9-6.2 1.8L9.6 20z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-ch lp-ch--l" id="lp-4" data-ch="4">
+      <div class="lp-copy">
+        <span class="lp-tag">Together</span>
+        <h2 class="lp-h"><span>Bring your</span> <span>people in.</span></h2>
+        <div class="lp-cta">
+          <button class="lp-pill lp-pill--lg" type="button" data-welcome-action="signup">Create account</button>
+          <button class="lp-ghost" type="button" data-welcome-action="help">Help</button>
+        </div>
+      </div>
+      <div class="ss-stage" data-stage="together" aria-hidden="true">
+        <div class="ss-window">
+          <div class="ss-chrome">
+            <div class="ss-dots"><i></i><i></i><i></i></div>
+            <div class="ss-chrome-title">Messages · Studio</div>
+            <span class="ss-pill is-live"><i class="ss-pill-dot"></i>3 in focus</span>
+          </div>
+          <div class="ss-body">
+            <div class="ss-msg-list">
+              <div class="ss-msg" data-target="team-msg-1">
+                <span class="ss-av">M</span>
+                <div>
+                  <div class="ss-bubble">Timer synced — starting a 45m sprint now.</div>
+                  <div class="ss-react-pill" data-ss="team-react">✓ <span>2</span></div>
+                </div>
+              </div>
+              <div class="ss-msg is-me is-hidden" data-ss="team-reply">
+                <span class="ss-av" style="background:var(--acc);color:#07080c;">Y</span>
+                <div class="ss-bubble">In with you. Let's ship the release notes.</div>
+              </div>
+              <div class="ss-msg" style="opacity:.35;">
+                <span class="ss-av">K</span>
+                <div class="ss-bubble" style="width:140px;"><span class="ss-bar sm" style="width:88%;"></span></div>
+              </div>
+            </div>
+            <div class="ss-fade-foot"></div>
+          </div>
+        </div>
+        <div class="ss-cursor" data-cursor>
+          <span class="ss-cursor-ring"></span>
+          <svg viewBox="0 0 24 24" fill="#f4f1ea" stroke="#07080c" stroke-width="1.6"><path d="M5 3l14 9-6.2 1.8L9.6 20z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-ch lp-ch--end" id="lp-5" data-ch="5">
+      <div class="lp-copy">
+        <span class="lp-tag">Guest mode</span>
+        <h2 class="lp-h"><span>Step inside.</span></h2>
+        <button class="lp-enter" id="lp-enter" type="button" data-welcome-action="guest" aria-label="Enter the workspace as a guest">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="arc" cx="24" cy="24" r="21" pathLength="100"/><path d="M18 24h12m-5-5 5 5-5 5"/></svg>
+          <span>Enter workspace</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="app-shell" id="app-shell" data-bg="solid" hidden>
+    <div class="wallpaper-layer" id="wallpaper-layer"></div>
+    <video class="wallpaper-video" id="wallpaper-video" autoplay loop muted playsinline></video>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation">
+      <div class="sidebar-header">
+        <button class="sidebar-account-btn" id="sidebar-avatar-btn" title="Open Account" aria-label="Open Account">
+          <span class="avatar-circle" id="sidebar-avatar-circle"></span>
+          <span class="sidebar-account-meta">
+            <span class="sidebar-account-name" id="sidebar-account-name">Guest</span>
+            <span class="sidebar-account-sub" id="sidebar-account-sub">Local workspace</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div id="nav-main" style="display:flex;flex-direction:column;gap:2px;"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-status-pill" id="mini-timer-pill" style="display:none;"></div>
+        <button class="nav-item utility-nav" type="button" id="install-app-btn" hidden><span class="nav-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span class="nav-item-label">Install desktop app</span></button>
+        <button class="nav-item utility-nav" type="button" id="help-open-btn"><span class="nav-icon" aria-hidden="true">?</span><span class="nav-item-label">Help & guides</span></button>
+        <button class="nav-item utility-nav" type="button" id="feedback-open-btn"><span class="nav-icon" aria-hidden="true">↗</span><span class="nav-item-label">Send feedback</span></button>
+      </div>
+    </aside>
+
+    <div class="main-area" id="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="view-title" id="view-title">Home</div>
+        </div>
+        <div class="topbar-right">
+          <button class="cmd-trigger" id="shortcuts-open-btn" type="button" title="Keyboard shortcuts (?)"><span>Shortcuts</span><kbd>?</kbd></button>
+          <button class="btn-icon" id="notif-quick-btn" title="Notifications" aria-label="Notifications">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+          <button class="btn-icon" id="theme-quick-btn" title="Toggle theme" aria-label="Toggle theme"></button>
+        </div>
+      </header>
+
+      <main class="view-container" id="view-container"></main>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-title">Dialog</div>
+        <button class="btn-icon" id="modal-close" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-confirm">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <form name="mellow-feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="mellow-feedback" />
+    <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
+    <select name="category"><option>Suggestion</option><option>Bug report</option><option>Something I like</option></select>
+    <input type="email" name="email" /><textarea name="message"></textarea>
+  </form>
+
+  <!-- Optional Cloud / WebRTC SDKs (gracefully skipped when offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
+  <script src="icons.js"></script>
+  <script src="timer.js"></script>
+  <script src="tasks.js"></script>
+  <script src="schedule.js"></script>
+  <script src="music.js"></script>
+  <script src="customTabs.js"></script>
+  <script src="formats.js"></script>
+  <script src="looks.js"></script>
+  <script src="themeEditor.js"></script>
+  <script src="personalisation.js"></script>
+  <script src="soundpack.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="features.js"></script>
+  <script src="platform.js"></script>
+  <script src="supabaseClient.js"></script>
+  <script src="cloudSync.js"></script>
+  <script src="auth.js"></script>
+  <script src="assetSync.js"></script>
+  <script src="friends.js"></script>
+  <script src="messageUi.js"></script>
+  <script src="directMessages.js"></script>
+  <script src="projects.js"></script>
+  <script src="notifications.js"></script>
+  <script src="app.js"></script>
+  <script src="help.js"></script>
+  <script src="tour.js"></script>
+  <script src="stageshow.js"></script>
+  <script src="landing.js"></script>
+  <script type="module" src="landing3d.js"></script>
+</body>
+</html>
